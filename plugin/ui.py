@@ -19,7 +19,11 @@ from Components.config import config
 
 from enigma import eTimer
 
-import telnetlib
+try:
+	import telnetlib
+except ImportError:
+	from telnetlib3 import telnetlib
+
 import os
 from os import path as os_path
 
