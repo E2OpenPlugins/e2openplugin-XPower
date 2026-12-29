@@ -31,15 +31,18 @@ from threading import Thread
 from .xpowerut import ixpowerUt, xpowerUt
 from .xpoweredit import xpowerEdit
 from .xpowerhlp import xpowerHelp
+from .xpowerssh import SSHError, portState, sshCommand
 
 # Global
-version = "1.59"
+version = "1.60"
 
 OS_XP = "0"
 OS_WIN7 = "1"
 OS_LINUX = "2"
 OS_RPC= "5"
 OS_WIN8 = "3"
+OS_LINUX_SSH = "6"
+OS_WIN_SSH = "7"
 
 SHUTDOWN = "0"
 SUSPEND = "1"
@@ -320,6 +323,16 @@ class xpower(Screen, HelpableScreen):
 	def runCommand(self, p):
 		job = p[5]
 		try:
+			if p[0] in (OS_LINUX_SSH, OS_WIN_SSH): # new Windows does not respond to ping, therefore is tested SSH port
+				state = portState(p[1])
+				if state is None:
+					job['result'] = _("No response from %s.") % (job['name'])
+				elif not state:
+					job['result'] = _("%s is running, but there is no SSH server.") % (job['name'])
+				else:
+					sshCommand(p[0] == OS_LINUX_SSH, p[1], p[2], p[3], job['command'])
+					job['result'] = True
+				return
 			if not self.alive(p[1]):
 				job['result'] = _("No response from %s.") % (job['name'])
 				return
@@ -335,6 +348,8 @@ class xpower(Screen, HelpableScreen):
 				self.hibernateIP(p)
 			if job['result'] is None:
 				job['result'] = True
+		except SSHError as e:
+			job['result'] = str(e)
 		except Exception as e:
 			print("[XPower plugin] Error:", e)
 			if job['result'] is None:
@@ -398,7 +413,9 @@ class xpower(Screen, HelpableScreen):
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/win.png"))
 		elif system == OS_WIN8:
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/win8.png"))
-		elif system == OS_LINUX:
+		elif system == OS_WIN_SSH:
+			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/winssh.png"))
+		elif system in (OS_LINUX, OS_LINUX_SSH):
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/lin.png"))
 		elif system == OS_RPC:
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/rpc.png"))

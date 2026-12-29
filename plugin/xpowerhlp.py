@@ -103,6 +103,13 @@ class xpowerHelp(Screen):
 		text += _("Linux") + l2
 		text += _("- install telnetd with:") + "  " + ("sudo apt-get install telnetd") + l1
 		text += _("- install pm-utils with:") + "  " + ("sudo apt-get install pm-utils") + l2
+		text += _("Linux (SSH)") + l2
+		text += _("- install the SSH server:") + "  " + ("sudo apt install openssh-server") + l1
+		text += _("- the user must be root or be allowed to use sudo") + l2
+		text += _("Win10/11 (SSH)") + l2
+		text += _("- in optional features add \"OpenSSH Server\"") + l1
+		text += _("- set the service \"OpenSSH SSH Server\" to Automatic and run it") + l1
+		text += _("- the user must be an administrator with a password (not the PIN)") + l2
 		text += _("Windows 7/8") + l2
 		text += _("- enable the Telnet Server") + l1
 		text += _("- set Telnet server service to Automatic and run it") + l1
