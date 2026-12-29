@@ -1,0 +1,437 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 19:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../ui.py:240
+msgid " - select action:"
+msgstr " - scegli l'azione:"
+
+#: ../ui.py:331
+#, python-format
+msgid "%s is running, but there is no SSH server."
+msgstr "%s è acceso, ma non c'è un server SSH."
+
+#: ../xpowerhlp.py:114
+msgid "- enable the Telnet Server"
+msgstr "- attiva il server Telnet"
+
+#: ../xpowerhlp.py:116
+msgid "- for Win8 enable ping (Firewall-Adwanced settings-Inbound Rules ... File and Printer Sharing (Echo Request - ICMPv4/6-In) to Yes"
+msgstr "- per Win8 abilita il ping (Firewall-Impostazioni avanzate-Regole connessioni in entrata ... Condivisione file e stampanti (richiesta echo - ICMPv4/6-In) su Sì"
+
+#: ../xpowerhlp.py:110
+msgid "- in optional features add \"OpenSSH Server\""
+msgstr "- nelle funzionalità facoltative aggiungi \"Server OpenSSH\""
+
+#: ../xpowerhlp.py:105
+msgid "- install pm-utils with:"
+msgstr "- installa pm-utils con:"
+
+#: ../xpowerhlp.py:104
+msgid "- install telnetd with:"
+msgstr "- installa telnetd con:"
+
+#: ../xpowerhlp.py:107
+msgid "- install the SSH server:"
+msgstr "- installa il server SSH:"
+
+#: ../xpowerhlp.py:121
+msgid "- must be installed actual compiled \"net\" command. Problem is, that size of this file is over 8MB and some box have not enought memory for it"
+msgstr "- deve essere installato il comando \"net\". Il file supera gli 8MB e alcuni decoder non hanno abbastanza memoria"
+
+#: ../xpowerhlp.py:118
+msgid "- set Telnet in Services to Automatic and run it"
+msgstr "- in Servizi imposta Telnet su Automatico e avvialo"
+
+#: ../xpowerhlp.py:115
+msgid "- set Telnet server service to Automatic and run it"
+msgstr "- imposta il servizio server Telnet su Automatico e avvialo"
+
+#: ../xpowerhlp.py:111
+msgid "- set the service \"OpenSSH SSH Server\" to Automatic and run it"
+msgstr "- imposta il servizio \"OpenSSH SSH Server\" su Automatico e avvialo"
+
+#: ../xpowerhlp.py:112
+msgid "- the user must be an administrator with a password (not the PIN)"
+msgstr "- l'utente deve essere amministratore e avere una password (non il PIN)"
+
+#: ../xpowerhlp.py:108
+msgid "- the user must be root or be allowed to use sudo"
+msgstr "- l'utente deve essere root o poter usare sudo"
+
+#: ../xpowerhlp.py:119
+msgid "- there in Firewall add tcp port 23 for telnet"
+msgstr "- nel Firewall aggiungi la porta tcp 23 per telnet"
+
+#: ../xpowerhlp.py:122
+msgid "- this way knows Shutdown, Reboot and Abort only!"
+msgstr "- in questo modo funzionano solo Spegni, Riavvia e Annulla!"
+
+#: ../xpoweredit.py:220
+msgid ""
+"A PC entry with this name already exists!\n"
+"Update existing entry and continue?"
+msgstr ""
+"Esiste già un PC con questo nome!\n"
+"Aggiornare la voce esistente e continuare?"
+
+#: ../ui.py:150 ../ui.py:177 ../xpowerhlp.py:95 ../xpowerhlp.py:135
+msgid "Abort shutdown / reboot"
+msgstr "Annulla spegnimento / riavvio"
+
+#: ../ui.py:127
+msgid "Add/Edit"
+msgstr "Aggiungi/Modifica"
+
+#: ../ui.py:140 ../ui.py:145
+msgid "Add/Edit item"
+msgstr "Aggiungi/modifica voce"
+
+#: ../xpowerhlp.py:50
+msgid "All"
+msgstr "Tutto"
+
+#: ../xpoweredit.py:222
+msgid "Are you sure you want to add this PC?\n"
+msgstr "Vuoi davvero aggiungere questo PC?\n"
+
+#: ../ui.py:199
+#, python-format
+msgid "BouqDn: %s"
+msgstr "BouqDn: %s"
+
+#: ../xpoweredit.py:71
+msgid "BouqDown"
+msgstr "BouqDown"
+
+#: ../ui.py:264
+#, python-format
+msgid "BouqUp for %s, BouqDn for %s"
+msgstr "BouqUp: %s, BouqDn: %s"
+
+#: ../xpoweredit.py:80
+msgid "Cancel"
+msgstr "Annulla"
+
+#: ../ui.py:126 ../xpowerhlp.py:49
+msgid "Close"
+msgstr "Chiudi"
+
+#: ../ui.py:139 ../ui.py:144
+msgid "Close plugin"
+msgstr "Chiudi il plugin"
+
+#: ../xpoweredit.py:72
+msgid "Closing plugin"
+msgstr "Chiudi il plugin dopo il comando"
+
+#: ../ui.py:366
+#, python-format
+msgid "Command \"%s\" has been sent to computer %s"
+msgstr "Comando \"%s\" inviato al PC %s"
+
+#: ../ui.py:288
+msgid ""
+"Command \"net\" is not installed\n"
+"option \"XP NET RPC\" does not work..."
+msgstr ""
+"Il comando \"net\" non è installato\n"
+"l'opzione \"XP NET RPC\" non funziona..."
+
+#: ../xpowerssh.py:143
+#, python-format
+msgid "Command failed: %s"
+msgstr "Comando non riuscito: %s"
+
+#: ../ui.py:356 ../ui.py:590
+#, python-format
+msgid "Connection failed... %s"
+msgstr "Connessione non riuscita... %s"
+
+#: ../ui.py:128
+msgid "Delete"
+msgstr "Elimina"
+
+#: ../ui.py:141
+msgid "Delete selected item"
+msgstr "Elimina la voce selezionata"
+
+#: ../ui.py:436
+#, python-format
+msgid "Do You want remove PC: %s?"
+msgstr "Vuoi rimuovere il PC: %s?"
+
+#: ../xpowerhlp.py:98
+msgid "Do not forget, that Suspend and Hibernate are hardware, BIOS and drivers dependents."
+msgstr "Sospensione e ibernazione dipendono da hardware, BIOS e driver."
+
+#: ../xpowerhlp.py:90
+msgid "Dont forget, that not all mode must be supported by Your hardware!"
+msgstr "Non tutte le modalità sono supportate da ogni hardware!"
+
+#: ../xpowerhlp.py:87
+msgid "Each operation system using its own comunication and own power managenent. There in settings of each PC item must be set true value."
+msgstr "Ogni sistema operativo ha una propria comunicazione e gestione dell'alimentazione. Nelle impostazioni di ogni PC va scelto il sistema giusto."
+
+#: ../ui.py:154 ../xpowerhlp.py:136
+msgid "Enable/disable moving item"
+msgstr "Attiva/disattiva spostamento voce"
+
+#: ../xpoweredit.py:83
+msgid "Get MAC"
+msgstr "Leggi MAC"
+
+#: ../ui.py:129 ../ui.py:142
+msgid "Help"
+msgstr "Guida"
+
+#: ../ui.py:153 ../ui.py:176 ../ui.py:262 ../xpowerhlp.py:97
+#: ../xpowerhlp.py:134
+msgid "Hibernate"
+msgstr "Iberna"
+
+#: ../xpowerhlp.py:52 ../xpowerhlp.py:127
+msgid "Hotkeys"
+msgstr "Tasti rapidi"
+
+#: ../xpoweredit.py:26
+msgid "Hybernate"
+msgstr "Iberna"
+
+#: ../xpoweredit.py:66
+msgid "IP"
+msgstr "IP"
+
+#: ../ui.py:168
+msgid "IP:"
+msgstr "IP:"
+
+#: ../xpowerhlp.py:89
+msgid "If are on PC installed more OS, then create more PC's items. Priority key is name of PC."
+msgstr "Se sul PC ci sono più sistemi operativi, crea una voce per ciascuno. Le voci si distinguono per nome."
+
+#: ../ui.py:207
+msgid "It has not sense change order if is set list sorting..."
+msgstr "Con l'ordinamento della lista attivo non ha senso cambiare l'ordine..."
+
+#: ../xpoweredit.py:23 ../xpowerhlp.py:103
+msgid "Linux"
+msgstr "Linux"
+
+#: ../xpoweredit.py:23 ../xpowerhlp.py:106
+msgid "Linux (SSH)"
+msgstr "Linux (SSH)"
+
+#: ../xpoweredit.py:63
+msgid "MAC"
+msgstr "MAC"
+
+#: ../ui.py:169
+msgid "MAC:"
+msgstr "MAC:"
+
+#: ../ui.py:513
+#, python-format
+msgid "Magic packet has been send to PC %s"
+msgstr "Magic packet inviato al PC %s"
+
+#: ../ui.py:159
+msgid "Move item down"
+msgstr "Sposta la voce in giù"
+
+#: ../ui.py:158
+msgid "Move item up"
+msgstr "Sposta la voce in su"
+
+#: ../xpoweredit.py:65
+msgid "Name"
+msgstr "Nome"
+
+#: ../ui.py:329 ../ui.py:337
+#, python-format
+msgid "No response from %s."
+msgstr "Nessuna risposta da %s."
+
+#: ../xpowerhlp.py:123
+msgid ""
+"Note:\n"
+" telnet is easy way, but it is not safe protocol! Disable telnet port 23 on Your router, if it is possible!"
+msgstr ""
+"Nota:\n"
+" telnet è semplice, ma non è un protocollo sicuro! Se possibile, disabilita la porta telnet 23 sul router!"
+
+#: ../xpoweredit.py:81
+msgid "Ok"
+msgstr "Ok"
+
+#: ../xpoweredit.py:20 ../xpowerut.py:22
+msgid "PC"
+msgstr "PC"
+
+#: ../ui.py:444
+msgid "PC has been removed..."
+msgstr "Il PC è stato rimosso..."
+
+#: ../xpowerssh.py:139
+msgid "PC refused the user name or password."
+msgstr "Il PC ha rifiutato il nome utente o la password."
+
+#: ../xpoweredit.py:70
+msgid "Password"
+msgstr "Password"
+
+#: ../ui.py:317
+#, python-format
+msgid "Please wait, \"%s\" is sended to computer %s"
+msgstr "Attendi, invio di \"%s\" al PC %s"
+
+#: ../plugin.py:14
+msgid "Power management for Win/Linux PC's"
+msgstr "Gestione alimentazione dei PC Windows/Linux"
+
+#: ../ui.py:151 ../ui.py:175 ../xpowerhlp.py:95 ../xpowerhlp.py:133
+msgid "Reboot"
+msgstr "Riavvia"
+
+#: ../xpowerssh.py:127
+msgid "SSH client \"dbclient\" (dropbear) is not installed."
+msgstr "Il client SSH \"dbclient\" (dropbear) non è installato."
+
+#: ../xpowerhlp.py:137
+msgid "Select action"
+msgstr "Scegli l'azione"
+
+#: ../ui.py:146
+msgid "Select power management"
+msgstr "Scegli l'azione"
+
+#: ../xpowerhlp.py:51 ../xpowerhlp.py:102
+msgid "Setup"
+msgstr "Impostazioni"
+
+#: ../ui.py:148 ../ui.py:174 ../ui.py:253 ../xpoweredit.py:26
+#: ../xpowerhlp.py:95 ../xpowerhlp.py:132
+msgid "Shutdown"
+msgstr "Spegni"
+
+#: ../xpoweredit.py:73
+msgid "Sort list"
+msgstr "Ordina la lista"
+
+#: ../ui.py:152 ../ui.py:173 ../ui.py:260 ../xpoweredit.py:26
+#: ../xpowerhlp.py:97 ../xpowerhlp.py:131
+msgid "Suspend"
+msgstr "Sospendi"
+
+#: ../xpoweredit.py:68
+msgid "System"
+msgstr "Sistema"
+
+#: ../xpowerssh.py:137
+msgid "The SSH key of the PC has changed. If you reinstalled the PC, remove its line from ~/.ssh/known_hosts on the box."
+msgstr "La chiave SSH del PC è cambiata. Se hai reinstallato il PC, togli la sua riga da ~/.ssh/known_hosts sul decoder."
+
+#: ../ui.py:511
+msgid "The network interface is not configured!"
+msgstr "L'interfaccia di rete non è configurata!"
+
+#: ../xpoweredit.py:69
+msgid "User"
+msgstr "Utente"
+
+#: ../ui.py:135 ../xpowerhlp.py:129
+msgid "User defined..."
+msgstr "Definito dall'utente..."
+
+#: ../xpowerhlp.py:71
+msgid "Version"
+msgstr "Versione"
+
+#: ../ui.py:149 ../ui.py:172 ../ui.py:264 ../xpowerhlp.py:93
+#: ../xpowerhlp.py:128 ../xpowerhlp.py:130
+msgid "WakeUp"
+msgstr "Accendi"
+
+#: ../xpowerhlp.py:85
+msgid "Welcome in plugin XPower for remote power management PC's. This plugin knows sending Magic Packet and control power status of PC."
+msgstr "Benvenuto in XPower, plugin per gestire da remoto l'alimentazione dei PC. Può inviare il Magic Packet e controllare lo stato di accensione del PC."
+
+#: ../xpoweredit.py:23 ../xpowerhlp.py:109
+msgid "Win10/11 (SSH)"
+msgstr "Win10/11 (SSH)"
+
+#: ../xpoweredit.py:23
+msgid "Win7"
+msgstr "Win7"
+
+#: ../xpoweredit.py:23
+msgid "Win8"
+msgstr "Win8"
+
+#: ../xpowerhlp.py:113
+msgid "Windows 7/8"
+msgstr "Windows 7/8"
+
+#: ../xpowerhlp.py:117
+msgid "Windows XP"
+msgstr "Windows XP"
+
+#: ../xpowerhlp.py:120
+msgid "Windows XP via net rpc"
+msgstr "Windows XP tramite net rpc"
+
+#: ../xpoweredit.py:23
+msgid "XP"
+msgstr "XP"
+
+#: ../xpoweredit.py:23
+msgid "XP NET RPC"
+msgstr "XP NET RPC"
+
+#: ../ui.py:121 ../ui.py:237
+msgid "XPower"
+msgstr "XPower"
+
+#: ../xpowerhlp.py:70
+msgid "XPower Help"
+msgstr "Guida di XPower"
+
+#: ../xpoweredit.py:125
+msgid "XPower PC configuration:"
+msgstr "XPower, configurazione PC:"
+
+#: ../xpowerhlp.py:91
+msgid "XPower plugin knows:"
+msgstr "XPower può eseguire:"
+
+#: ../xpoweredit.py:102
+#, python-format
+msgid "XPower: %s"
+msgstr "XPower: %s"
+
+#: ../xpoweredit.py:234
+msgid "Your PC has been updated..."
+msgstr "Il PC è stato aggiornato..."
+
+#: ../xpoweredit.py:257
+msgid "Your new PC has been added."
+msgstr "Il nuovo PC è stato aggiunto."
+
+#: ../xpoweredit.py:99
+msgid "get MAC of running PC"
+msgstr "leggi il MAC del PC acceso"
+
