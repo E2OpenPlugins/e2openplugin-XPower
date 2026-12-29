@@ -30,29 +30,24 @@ cfg = config.plugins.xpower
 
 class xpowerEdit(Screen, ConfigListScreen, HelpableScreen):
 	skin = """
-	<screen position="center,center" size="560,275" title="XPower Configuration PC" >
+	<screen position="center,center" size="800,460" resolution="1280,720" title="XPower Configuration PC" >
 
-		<ePixmap name="red"    position="0,0"   zPosition="2" size="140,40" pixmap="skin_default/buttons/red.png" transparent="1" alphatest="on" />
-		<ePixmap name="green"  position="140,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/green.png" transparent="1" alphatest="on" />
-		<ePixmap name="yellow" position="280,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/yellow.png" transparent="1" alphatest="on" /> 
-		<ePixmap name="blue"   position="420,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/blue.png" transparent="1" alphatest="on" /> 
+		<widget name="key_red" position="10,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="10,44" size="185,4" backgroundColor="#00c01818" />
+		<widget name="key_green" position="205,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="205,44" size="185,4" backgroundColor="#00188018" />
+		<widget name="key_yellow" position="400,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<widget name="key_blue" position="595,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="595,44" size="185,4" backgroundColor="#001848c0" />
 
-		<widget name="key_red" position="0,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_green" position="140,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_yellow" position="280,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
-		<widget name="key_blue" position="420,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
+		<widget name="config" position="10,60" size="780,350" font="Regular;22" itemHeight="35" scrollbarMode="showOnDemand"/>
 
-		<widget name="config" position="30,40" size="520,200" scrollbarMode="showOnDemand"/>
-
-		<ePixmap pixmap="skin_default/div-h.png" position="0,251" zPosition="1" size="560,2" />
-		<ePixmap alphatest="on" pixmap="skin_default/icons/clock.png" position="480,258" size="14,14" zPosition="3"/>
-		<widget font="Regular;18" halign="left" position="505,255" render="Label" size="55,20" source="global.CurrentTime" transparent="1" valign="center" zPosition="3">
+		<eLabel position="10,416" size="780,1" backgroundColor="#00808080" />
+		<widget source="global.CurrentTime" render="Label" position="705,423" size="80,28" font="Regular;20" halign="right" valign="center" transparent="1">
 			<convert type="ClockToText">Default</convert>
 		</widget>
-		<widget name="statusbar" position="10,255" size="470,20" font="Regular;18" />
-	
-		<widget name="0" pixmaps="skin_default/buttons/button_green_off.png,skin_default/buttons/button_green.png" position="10,43" zPosition="10" size="15,16" transparent="1" alphatest="on"/>
-		<!--widget name="2" pixmaps="skin_default/buttons/button_blue_off.png,skin_default/buttons/button_blue.png" position="10,93" zPosition="10" size="15,16" transparent="1" alphatest="on"/-->
+		<widget name="0" pixmaps="skin_default/buttons/button_green_off.png,skin_default/buttons/button_green.png" position="15,429" zPosition="10" size="15,16" scale="1" transparent="1" alphatest="on"/>
+		<widget name="statusbar" position="40,423" size="655,28" font="Regular;20" valign="center" noWrap="1" />
 
 	</screen>"""
 

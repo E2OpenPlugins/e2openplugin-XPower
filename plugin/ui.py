@@ -76,40 +76,38 @@ class xpowerSummary(Screen):
 
 class xpower(Screen, HelpableScreen):
 	skin = """
-	<screen position="center,center" size="560,430" title="XPower" >
+	<screen position="center,center" size="800,520" resolution="1280,720" title="XPower" >
 
-		<ePixmap name="red"    position="0,0"   zPosition="2" size="140,40" pixmap="skin_default/buttons/red.png" transparent="1" alphatest="on" />
-		<ePixmap name="green"  position="140,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/green.png" transparent="1" alphatest="on" />
-		<ePixmap name="yellow" position="280,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/yellow.png" transparent="1" alphatest="on" /> 
-		<ePixmap name="blue"   position="420,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/blue.png" transparent="1" alphatest="on" /> 
+		<widget name="key_red" position="10,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="10,44" size="185,4" backgroundColor="#00c01818" />
+		<widget name="key_green" position="205,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="205,44" size="185,4" backgroundColor="#00188018" />
+		<widget name="key_yellow" position="400,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="400,44" size="185,4" backgroundColor="#00b09000" />
+		<widget name="key_blue" position="595,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="595,44" size="185,4" backgroundColor="#001848c0" />
 
-		<widget name="key_red" position="0,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_green" position="140,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_yellow" position="280,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
-		<widget name="key_blue" position="420,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
-
-		<widget source="config" render="Listbox" position="10,40" size="545,360" scrollbarMode="showOnDemand">
+		<widget source="config" render="Listbox" position="10,60" size="780,408" scrollbarMode="showOnDemand">
 			<convert type="TemplatedMultiContent">
 				{"template": [
-						MultiContentEntryPixmapAlphaTest(pos = (15, 2), size = (48, 38), png = 0), # index 0 is the PC pixmap (for pixmap it is png= )
-						MultiContentEntryText(pos = (90, 6), size = (120, 35), font=0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is the Name (for text it is text= )
-						MultiContentEntryPixmapAlphaTest(pos = (220, 2), size = (40, 40), png = 2), # index 2 is the system pixmap
-						MultiContentEntryText(pos = (290, 3), size = (250, 20), font=1, flags = RT_HALIGN_LEFT, text = 3), # index 3 is the IP
-						MultiContentEntryText(pos = (290, 23), size = (250, 20), font=1, flags = RT_HALIGN_LEFT, text = 4), # index 4 is the MAC
+						MultiContentEntryPixmapAlphaBlend(pos = (10, 6), size = (48, 38), png = 0, flags = BT_SCALE), # index 0 is the PC pixmap (for pixmap it is png= )
+						MultiContentEntryText(pos = (75, 0), size = (335, 51), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1), # index 1 is the Name (for text it is text= )
+						MultiContentEntryPixmapAlphaBlend(pos = (420, 5), size = (40, 40), png = 2, flags = BT_SCALE), # index 2 is the system pixmap
+						MultiContentEntryText(pos = (480, 1), size = (280, 25), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3), # index 3 is the IP
+						MultiContentEntryText(pos = (480, 25), size = (280, 25), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 4), # index 4 is the MAC
 						],
-					"fonts": [gFont("Regular", 30),gFont("Regular", 18)],
-					"itemHeight": 45
+					"fonts": [gFont("Regular", 26),gFont("Regular", 18)],
+					"itemHeight": 51
 				}
 			</convert>
 		</widget>
 
-		<ePixmap pixmap="skin_default/div-h.png" position="0,406" zPosition="1" size="560,2" />
-		<ePixmap alphatest="on" pixmap="skin_default/icons/clock.png" position="480,413" size="14,14" zPosition="3"/>
-		<widget font="Regular;18" halign="left" position="505,410" render="Label" size="55,20" source="global.CurrentTime" transparent="1" valign="center" zPosition="3">
+		<eLabel position="10,476" size="780,1" backgroundColor="#00808080" />
+		<widget source="global.CurrentTime" render="Label" position="705,483" size="80,28" font="Regular;20" halign="right" valign="center" transparent="1">
 			<convert type="ClockToText">Default</convert>
 		</widget>
-		<ePixmap pixmap="skin_default/buttons/key_menu.png" position="430,408" zPosition="3" size="35,25" alphatest="on" transparent="1" />
-		<widget name="statusbar" position="10,410" size="420,20" font="Regular;18" />
+		<ePixmap pixmap="skin_default/buttons/key_menu.png" position="660,484" zPosition="3" size="35,25" scale="1" alphatest="blend" transparent="1" />
+		<widget name="statusbar" position="15,483" size="635,28" font="Regular;20" valign="center" noWrap="1" />
 
 	</screen>"""
 
