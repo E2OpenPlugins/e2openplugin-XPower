@@ -26,19 +26,23 @@ except ImportError:
 
 import os
 from os import path as os_path
+from threading import Thread
 
 from .xpowerut import ixpowerUt, xpowerUt
 from .xpoweredit import xpowerEdit
 from .xpowerhlp import xpowerHelp
+from .xpowerssh import SSHError, portState, sshCommand
 
 # Global
-version = "1.59"
+version = "1.60"
 
 OS_XP = "0"
 OS_WIN7 = "1"
 OS_LINUX = "2"
 OS_RPC= "5"
 OS_WIN8 = "3"
+OS_LINUX_SSH = "6"
+OS_WIN_SSH = "7"
 
 SHUTDOWN = "0"
 SUSPEND = "1"
@@ -75,40 +79,38 @@ class xpowerSummary(Screen):
 
 class xpower(Screen, HelpableScreen):
 	skin = """
-	<screen position="center,center" size="560,430" title="XPower" >
+	<screen position="center,center" size="800,520" resolution="1280,720" title="XPower" >
 
-		<ePixmap name="red"    position="0,0"   zPosition="2" size="140,40" pixmap="skin_default/buttons/red.png" transparent="1" alphatest="on" />
-		<ePixmap name="green"  position="140,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/green.png" transparent="1" alphatest="on" />
-		<ePixmap name="yellow" position="280,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/yellow.png" transparent="1" alphatest="on" /> 
-		<ePixmap name="blue"   position="420,0" zPosition="2" size="140,40" pixmap="skin_default/buttons/blue.png" transparent="1" alphatest="on" /> 
+		<widget name="key_red" position="10,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="10,44" size="185,4" backgroundColor="#00c01818" />
+		<widget name="key_green" position="205,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="205,44" size="185,4" backgroundColor="#00188018" />
+		<widget name="key_yellow" position="400,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="400,44" size="185,4" backgroundColor="#00b09000" />
+		<widget name="key_blue" position="595,8" size="185,34" valign="center" halign="center" zPosition="4" font="Regular;20" transparent="1" />
+		<eLabel position="595,44" size="185,4" backgroundColor="#001848c0" />
 
-		<widget name="key_red" position="0,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_green" position="140,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" /> 
-		<widget name="key_yellow" position="280,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
-		<widget name="key_blue" position="420,0" size="140,40" valign="center" halign="center" zPosition="4"  foregroundColor="white" font="Regular;20" transparent="1" shadowColor="background" shadowOffset="-2,-2" />
-
-		<widget source="config" render="Listbox" position="10,40" size="545,360" scrollbarMode="showOnDemand">
+		<widget source="config" render="Listbox" position="10,60" size="780,408" scrollbarMode="showOnDemand">
 			<convert type="TemplatedMultiContent">
 				{"template": [
-						MultiContentEntryPixmapAlphaTest(pos = (15, 2), size = (48, 38), png = 0), # index 0 is the PC pixmap (for pixmap it is png= )
-						MultiContentEntryText(pos = (90, 6), size = (120, 35), font=0, flags = RT_HALIGN_LEFT, text = 1), # index 1 is the Name (for text it is text= )
-						MultiContentEntryPixmapAlphaTest(pos = (220, 2), size = (40, 40), png = 2), # index 2 is the system pixmap
-						MultiContentEntryText(pos = (290, 3), size = (250, 20), font=1, flags = RT_HALIGN_LEFT, text = 3), # index 3 is the IP
-						MultiContentEntryText(pos = (290, 23), size = (250, 20), font=1, flags = RT_HALIGN_LEFT, text = 4), # index 4 is the MAC
+						MultiContentEntryPixmapAlphaBlend(pos = (10, 6), size = (48, 38), png = 0, flags = BT_SCALE), # index 0 is the PC pixmap (for pixmap it is png= )
+						MultiContentEntryText(pos = (75, 0), size = (335, 51), font=0, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 1), # index 1 is the Name (for text it is text= )
+						MultiContentEntryPixmapAlphaBlend(pos = (420, 5), size = (40, 40), png = 2, flags = BT_SCALE), # index 2 is the system pixmap
+						MultiContentEntryText(pos = (480, 1), size = (280, 25), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 3), # index 3 is the IP
+						MultiContentEntryText(pos = (480, 25), size = (280, 25), font=1, flags = RT_HALIGN_LEFT|RT_VALIGN_CENTER, text = 4), # index 4 is the MAC
 						],
-					"fonts": [gFont("Regular", 30),gFont("Regular", 18)],
-					"itemHeight": 45
+					"fonts": [gFont("Regular", 26),gFont("Regular", 18)],
+					"itemHeight": 51
 				}
 			</convert>
 		</widget>
 
-		<ePixmap pixmap="skin_default/div-h.png" position="0,406" zPosition="1" size="560,2" />
-		<ePixmap alphatest="on" pixmap="skin_default/icons/clock.png" position="480,413" size="14,14" zPosition="3"/>
-		<widget font="Regular;18" halign="left" position="505,410" render="Label" size="55,20" source="global.CurrentTime" transparent="1" valign="center" zPosition="3">
+		<eLabel position="10,476" size="780,1" backgroundColor="#00808080" />
+		<widget source="global.CurrentTime" render="Label" position="705,483" size="80,28" font="Regular;20" halign="right" valign="center" transparent="1">
 			<convert type="ClockToText">Default</convert>
 		</widget>
-		<ePixmap pixmap="skin_default/buttons/key_menu.png" position="430,408" zPosition="3" size="35,25" alphatest="on" transparent="1" />
-		<widget name="statusbar" position="10,410" size="420,20" font="Regular;18" />
+		<ePixmap pixmap="skin_default/buttons/key_menu.png" position="660,484" zPosition="3" size="35,25" scale="1" alphatest="blend" transparent="1" />
+		<widget name="statusbar" position="15,483" size="635,28" font="Regular;20" valign="center" noWrap="1" />
 
 	</screen>"""
 
@@ -178,7 +180,9 @@ class xpower(Screen, HelpableScreen):
 		self.showPCsList()
 
 		self.commandTimer = eTimer()
-		self.commandTimer.timeout.get().append(self.sendDelayed)
+		self.commandTimer.timeout.get().append(self.checkCommand)
+		self.onClose.append(self.commandTimer.stop)
+		self.job = None
 		
 		self.onShown.append(self.prepare)
 		self["config"].onSelectionChanged.append(self.statusbarText)
@@ -256,7 +260,8 @@ class xpower(Screen, HelpableScreen):
 					self.text = _("Suspend")
 				if self.pcinfo['bqdn'] == HIBERNATE:
 					self.text = _("Hibernate")
-		self["statusbar"].setText(_("BouqUp for %s, BouqDn for %s") % (_("WakeUp"), self.text))
+		if self.job is None:
+			self["statusbar"].setText(_("BouqUp for %s, BouqDn for %s") % (_("WakeUp"), self.text))
 
 	def bouqDown(self):
 		if self.pcinfo['system'] == OS_RPC:
@@ -284,13 +289,6 @@ class xpower(Screen, HelpableScreen):
 				return False
 		return True
 
-	def isAlive(self):
-		if self.alive():
-			return True
-		else:
-			self.message(_("No response from %s.") % (self.pcinfo['name']), 5, "error")
-			return False
-
 	def shutdown(self):
 		self.command = "shutdown"
 		self.sendCommand()
@@ -312,28 +310,67 @@ class xpower(Screen, HelpableScreen):
 		self.sendCommand()
 
 	def sendCommand(self):
-		if self.xpnet():
-			if self.isAlive():
-				self.session.openWithCallback(self.exitPlugin, MessageBox, _("Please wait, \"%s\" is sended to computer %s") % (self.command, self.pcinfo['name']), type = MessageBox.TYPE_INFO, timeout = 3)
-				self.commandTimer.start(100, True)
+		if self.job is None and self.xpnet():
+			# network operations run in the thread and there must not be used GUI. Thread gives result to the job:
+			# None = still running, True = command was sent, text = error
+			self.job = {'command': self.command, 'name': self.pcinfo['name'], 'result': None}
+			self["statusbar"].setText(_("Please wait, \"%s\" is sended to computer %s") % (self.command, self.pcinfo['name']))
+			thread = Thread(target=self.runCommand, args=(self.getItemParams(self.pcinfo) + (self.job,),))
+			thread.daemon = True
+			thread.start()
+			self.commandTimer.start(200, False)
+
+	def runCommand(self, p):
+		job = p[5]
+		try:
+			if p[0] in (OS_LINUX_SSH, OS_WIN_SSH): # new Windows does not respond to ping, therefore is tested SSH port
+				state = portState(p[1])
+				if state is None:
+					job['result'] = _("No response from %s.") % (job['name'])
+				elif not state:
+					job['result'] = _("%s is running, but there is no SSH server.") % (job['name'])
+				else:
+					sshCommand(p[0] == OS_LINUX_SSH, p[1], p[2], p[3], job['command'])
+					job['result'] = True
+				return
+			if not self.alive(p[1]):
+				job['result'] = _("No response from %s.") % (job['name'])
+				return
+			if job['command'] == "shutdown":
+				self.shutdownIP(p)
+			elif job['command'] == "abort":
+				self.abortIP(p)
+			elif job['command'] == "reboot":
+				self.rebootIP(p)
+			elif job['command'] == "suspend":
+				self.suspendIP(p)
+			elif job['command'] == "hibernate":
+				self.hibernateIP(p)
+			if job['result'] is None:
+				job['result'] = True
+		except SSHError as e:
+			job['result'] = str(e)
+		except Exception as e:
+			print("[XPower plugin] Error:", e)
+			if job['result'] is None:
+				job['result'] = _("Connection failed... %s") % (e)
+
+	def checkCommand(self):
+		if self.job['result'] is None or not self.execing: # still running or another screen is opened
+			return
+		self.commandTimer.stop()
+		job = self.job
+		self.job = None
+		self.statusbarText()
+		if job['result'] is True:
+			self.session.openWithCallback(self.exitPlugin, MessageBox, _("Command \"%s\" has been sent to computer %s") % (job['command'], job['name']), type = MessageBox.TYPE_INFO, timeout = 3)
+		else:
+			self.message(job['result'], 5, "error")
 
 	def exitPlugin(self, data):
 		if data is not None and data:
 			if config.plugins.xpower.close.value:
 				self.close()
-
-	def sendDelayed(self):
-		self.commandTimer.stop()
-		if self.command == "shutdown":
-			self.shutdownIP(self.getItemParams(self.pcinfo))
-		elif self.command == "abort":
-			self.abortIP(self.getItemParams(self.pcinfo))
-		elif self.command == "reboot":
-			self.rebootIP(self.getItemParams(self.pcinfo))
-		elif self.command == "suspend":
-			self.suspendIP(self.getItemParams(self.pcinfo))
-		elif self.command == "hibernate":
-			self.hibernateIP(self.getItemParams(self.pcinfo))
 
 	def wakeup(self):
 		self.wakeupIP(self.getItemParams(self.pcinfo))
@@ -376,7 +413,9 @@ class xpower(Screen, HelpableScreen):
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/win.png"))
 		elif system == OS_WIN8:
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/win8.png"))
-		elif system == OS_LINUX:
+		elif system == OS_WIN_SSH:
+			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/winssh.png"))
+		elif system in (OS_LINUX, OS_LINUX_SSH):
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/lin.png"))
 		elif system == OS_RPC:
 			logo = LoadPixmap(cached=True, path=resolveFilename(SCOPE_PLUGINS, self.ppath+"/img/rpc.png"))
@@ -430,12 +469,12 @@ class xpower(Screen, HelpableScreen):
 	def netRpc(self, command):
 		os.system(command)
 
-	def alive(self):
-		if not os.system("ping -c 2 -W 1 %s >/dev/null 2>&1" % (self.pcinfo['ip'])):
+	def alive(self, ip):
+		if not os.system("ping -c 2 -W 1 %s >/dev/null 2>&1" % (ip)):
 			return True
 		return False
 
-	# p is ( system, ip, user, passw, mac )
+	# p is ( system, ip, user, passw, mac, job )
 
 	def GetIPsFromNetworkInterfaces(self):
 		import socket, fcntl, struct, array, sys
@@ -548,7 +587,7 @@ class xpower(Screen, HelpableScreen):
 #		print("[xpower plugin] command:", command)
 		try:telnet = telnetlib.Telnet(ip)
 		except Exception as e:
-			self.message(_("Connection failed... %s" % (e)), 4)
+			p[5]['result'] = _("Connection failed... %s") % (e)
 			print("[XPower plugin] Error telnet:", e)
 		else:
 #			telnet.set_debuglevel(1)
@@ -563,8 +602,8 @@ class xpower(Screen, HelpableScreen):
 					telnet.read_until(b'assword', 5)
 					telnet.write((passwd + '\r').encode('utf-8'))
 				except EOFError as e:
-					"[xpower plugin] Error telnet:", e
-				self.closeLinTelnet(telnet)
+					print("[XPower plugin] Error telnet:", e)
+				self.closeLinTelnet(telnet, p)
 			else:
 				try:
 					telnet.read_until(b'ogin: ', 5)
@@ -581,9 +620,9 @@ class xpower(Screen, HelpableScreen):
 					telnet.write(('exit\r\n').encode('utf-8'))
 					telnet.read_until(b'', 1)
 				except EOFError as e:
-					"[xpower plugin] Error telnet:", e
+					print("[XPower plugin] Error telnet:", e)
 
-				self.closeLinTelnet(telnet)
+				self.closeLinTelnet(telnet, p)
 
 #	def closeWinTelnet(self, telnet):
 #		close = True
@@ -597,11 +636,12 @@ class xpower(Screen, HelpableScreen):
 #		if close:		
 #			telnet.close()
 
-	def closeLinTelnet(self, telnet):
+	def closeLinTelnet(self, telnet, p):
 		close = True
+		p[5]['result'] = True
 		# finish telnet, but must wait, while starting power management
 		i = 0
-		while self.alive():
+		while self.alive(p[1]):
 			try:tmp = telnet.read_until(b'xyz', 1)
 			except EOFError as e:
 				#self.message(_("Connection finished... %s" % (e)),3)
@@ -610,8 +650,8 @@ class xpower(Screen, HelpableScreen):
 			except Exception as e:
 				#self.message(_("Finished... %s" % (e)),4)
 				break
-			if self.command == "abort":
-				break;
+			if p[5]['command'] == "abort":
+				break
 			if i > 15: # max cca 30s
 				break
 			i += 1

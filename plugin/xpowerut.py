@@ -7,6 +7,7 @@ import os
 from os import path as os_path
 
 from xml.etree.cElementTree import parse as cet_parse
+from xml.sax.saxutils import escape
 
 
 XML_PCTAB = "/etc/enigma2/xpower.xml"
@@ -28,7 +29,19 @@ class xpowerUt(Screen):
 			self.setDummyRecord()
 			self.writePCsConfig()
 
-		tree = cet_parse(XML_PCTAB).getroot()
+		try:
+			tree = cet_parse(XML_PCTAB).getroot()
+		except Exception as e:
+			# keep the damaged file for the user and start with dummy record
+			print("[XPower plugin] Error parsing PC list:", e)
+			os.rename(XML_PCTAB, XML_PCTAB + ".bad")
+			self.setDummyRecord()
+			self.writePCsConfig()
+			tree = cet_parse(XML_PCTAB).getroot()
+
+		# without it is dummy record in the list twice
+		self.remotepc = {}
+		self.remotepc_order = []
 
 		def getValue(definitions, default):
 			ret = ""
@@ -75,7 +88,7 @@ class xpowerUt(Screen):
 		self.remotepc_order.append(self.pcStr)
 
 	def setRemotePCAttribute(self, pcpoint, attribute, value):
-		print("[XPower plugin] setting for pcpoint", pcpoint, "attribute", attribute, " to value", value)
+		print("[XPower plugin] setting for pcpoint", pcpoint, "attribute", attribute, " to value", "***" if attribute == "passwd" else value)
 		if pcpoint in self.remotepc:
 			self.remotepc[pcpoint][attribute] = value
 
@@ -102,12 +115,12 @@ class xpowerUt(Screen):
 			else:
 				name, data = getRecord(x)
 			list.append(' <host>\n')
-			list.append(''.join(["  <name>", data['name'], "</name>\n"]))
+			list.append(''.join(["  <name>", escape(data['name']), "</name>\n"]))
 			list.append(''.join(["  <ip>", data['ip'], "</ip>\n"]))
-			list.append(''.join(["  <mac>", data['mac'], "</mac>\n"]))
+			list.append(''.join(["  <mac>", escape(data['mac']), "</mac>\n"]))
 			list.append(''.join(["  <system>", data['system'], "</system>\n"]))
-			list.append(''.join(["  <user>", data['user'], "</user>\n"]))
-			list.append(''.join(["  <passwd>", data['passwd'], "</passwd>\n"]))
+			list.append(''.join(["  <user>", escape(data['user']), "</user>\n"]))
+			list.append(''.join(["  <passwd>", escape(data['passwd']), "</passwd>\n"]))
 			list.append(''.join(["  <bqdn>", data['bqdn'], "</bqdn>\n"]))
 			list.append(' </host>\n')
 		list.append('</xpower>\n')
