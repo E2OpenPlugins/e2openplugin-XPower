@@ -127,9 +127,10 @@ class xpowerHelp(Screen):
 		text += "1\t" + _("WakeUp") + l1
 		text += "2\t" + _("Suspend") + l1
 		text += "3\t" + _("Shutdown") + l1
-		text += "5\t" + _("Hibernate") + l1 
-		text += "6\t" + _("Reboot") + l1
-		text += "0\t" + _("Abort shutdown / reboot") + l1
+		text += "4\t" + _("Reboot") + l1
+		text += "5\t" + _("Hibernate") + l1
+		text += "8\t" + _("Abort shutdown / reboot") + l1
+		text += "0\t" + _("Enable/disable moving item") + l1
 		text += "Menu\t" + _("Select action") + l2
 		return text
 

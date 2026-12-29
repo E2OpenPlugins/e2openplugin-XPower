@@ -26,6 +26,7 @@ except ImportError:
 
 import os
 from os import path as os_path
+from threading import Thread
 
 from .xpowerut import ixpowerUt, xpowerUt
 from .xpoweredit import xpowerEdit
@@ -178,7 +179,9 @@ class xpower(Screen, HelpableScreen):
 		self.showPCsList()
 
 		self.commandTimer = eTimer()
-		self.commandTimer.timeout.get().append(self.sendDelayed)
+		self.commandTimer.timeout.get().append(self.checkCommand)
+		self.onClose.append(self.commandTimer.stop)
+		self.job = None
 		
 		self.onShown.append(self.prepare)
 		self["config"].onSelectionChanged.append(self.statusbarText)
@@ -256,7 +259,8 @@ class xpower(Screen, HelpableScreen):
 					self.text = _("Suspend")
 				if self.pcinfo['bqdn'] == HIBERNATE:
 					self.text = _("Hibernate")
-		self["statusbar"].setText(_("BouqUp for %s, BouqDn for %s") % (_("WakeUp"), self.text))
+		if self.job is None:
+			self["statusbar"].setText(_("BouqUp for %s, BouqDn for %s") % (_("WakeUp"), self.text))
 
 	def bouqDown(self):
 		if self.pcinfo['system'] == OS_RPC:
@@ -284,13 +288,6 @@ class xpower(Screen, HelpableScreen):
 				return False
 		return True
 
-	def isAlive(self):
-		if self.alive():
-			return True
-		else:
-			self.message(_("No response from %s.") % (self.pcinfo['name']), 5, "error")
-			return False
-
 	def shutdown(self):
 		self.command = "shutdown"
 		self.sendCommand()
@@ -312,28 +309,55 @@ class xpower(Screen, HelpableScreen):
 		self.sendCommand()
 
 	def sendCommand(self):
-		if self.xpnet():
-			if self.isAlive():
-				self.session.openWithCallback(self.exitPlugin, MessageBox, _("Please wait, \"%s\" is sended to computer %s") % (self.command, self.pcinfo['name']), type = MessageBox.TYPE_INFO, timeout = 3)
-				self.commandTimer.start(100, True)
+		if self.job is None and self.xpnet():
+			# network operations run in the thread and there must not be used GUI. Thread gives result to the job:
+			# None = still running, True = command was sent, text = error
+			self.job = {'command': self.command, 'name': self.pcinfo['name'], 'result': None}
+			self["statusbar"].setText(_("Please wait, \"%s\" is sended to computer %s") % (self.command, self.pcinfo['name']))
+			thread = Thread(target=self.runCommand, args=(self.getItemParams(self.pcinfo) + (self.job,),))
+			thread.daemon = True
+			thread.start()
+			self.commandTimer.start(200, False)
+
+	def runCommand(self, p):
+		job = p[5]
+		try:
+			if not self.alive(p[1]):
+				job['result'] = _("No response from %s.") % (job['name'])
+				return
+			if job['command'] == "shutdown":
+				self.shutdownIP(p)
+			elif job['command'] == "abort":
+				self.abortIP(p)
+			elif job['command'] == "reboot":
+				self.rebootIP(p)
+			elif job['command'] == "suspend":
+				self.suspendIP(p)
+			elif job['command'] == "hibernate":
+				self.hibernateIP(p)
+			if job['result'] is None:
+				job['result'] = True
+		except Exception as e:
+			print("[XPower plugin] Error:", e)
+			if job['result'] is None:
+				job['result'] = _("Connection failed... %s") % (e)
+
+	def checkCommand(self):
+		if self.job['result'] is None or not self.execing: # still running or another screen is opened
+			return
+		self.commandTimer.stop()
+		job = self.job
+		self.job = None
+		self.statusbarText()
+		if job['result'] is True:
+			self.session.openWithCallback(self.exitPlugin, MessageBox, _("Command \"%s\" has been sent to computer %s") % (job['command'], job['name']), type = MessageBox.TYPE_INFO, timeout = 3)
+		else:
+			self.message(job['result'], 5, "error")
 
 	def exitPlugin(self, data):
 		if data is not None and data:
 			if config.plugins.xpower.close.value:
 				self.close()
-
-	def sendDelayed(self):
-		self.commandTimer.stop()
-		if self.command == "shutdown":
-			self.shutdownIP(self.getItemParams(self.pcinfo))
-		elif self.command == "abort":
-			self.abortIP(self.getItemParams(self.pcinfo))
-		elif self.command == "reboot":
-			self.rebootIP(self.getItemParams(self.pcinfo))
-		elif self.command == "suspend":
-			self.suspendIP(self.getItemParams(self.pcinfo))
-		elif self.command == "hibernate":
-			self.hibernateIP(self.getItemParams(self.pcinfo))
 
 	def wakeup(self):
 		self.wakeupIP(self.getItemParams(self.pcinfo))
@@ -430,12 +454,12 @@ class xpower(Screen, HelpableScreen):
 	def netRpc(self, command):
 		os.system(command)
 
-	def alive(self):
-		if not os.system("ping -c 2 -W 1 %s >/dev/null 2>&1" % (self.pcinfo['ip'])):
+	def alive(self, ip):
+		if not os.system("ping -c 2 -W 1 %s >/dev/null 2>&1" % (ip)):
 			return True
 		return False
 
-	# p is ( system, ip, user, passw, mac )
+	# p is ( system, ip, user, passw, mac, job )
 
 	def GetIPsFromNetworkInterfaces(self):
 		import socket, fcntl, struct, array, sys
@@ -548,7 +572,7 @@ class xpower(Screen, HelpableScreen):
 #		print("[xpower plugin] command:", command)
 		try:telnet = telnetlib.Telnet(ip)
 		except Exception as e:
-			self.message(_("Connection failed... %s" % (e)), 4)
+			p[5]['result'] = _("Connection failed... %s") % (e)
 			print("[XPower plugin] Error telnet:", e)
 		else:
 #			telnet.set_debuglevel(1)
@@ -563,8 +587,8 @@ class xpower(Screen, HelpableScreen):
 					telnet.read_until(b'assword', 5)
 					telnet.write((passwd + '\r').encode('utf-8'))
 				except EOFError as e:
-					"[xpower plugin] Error telnet:", e
-				self.closeLinTelnet(telnet)
+					print("[XPower plugin] Error telnet:", e)
+				self.closeLinTelnet(telnet, p)
 			else:
 				try:
 					telnet.read_until(b'ogin: ', 5)
@@ -581,9 +605,9 @@ class xpower(Screen, HelpableScreen):
 					telnet.write(('exit\r\n').encode('utf-8'))
 					telnet.read_until(b'', 1)
 				except EOFError as e:
-					"[xpower plugin] Error telnet:", e
+					print("[XPower plugin] Error telnet:", e)
 
-				self.closeLinTelnet(telnet)
+				self.closeLinTelnet(telnet, p)
 
 #	def closeWinTelnet(self, telnet):
 #		close = True
@@ -597,11 +621,12 @@ class xpower(Screen, HelpableScreen):
 #		if close:		
 #			telnet.close()
 
-	def closeLinTelnet(self, telnet):
+	def closeLinTelnet(self, telnet, p):
 		close = True
+		p[5]['result'] = True
 		# finish telnet, but must wait, while starting power management
 		i = 0
-		while self.alive():
+		while self.alive(p[1]):
 			try:tmp = telnet.read_until(b'xyz', 1)
 			except EOFError as e:
 				#self.message(_("Connection finished... %s" % (e)),3)
@@ -610,8 +635,8 @@ class xpower(Screen, HelpableScreen):
 			except Exception as e:
 				#self.message(_("Finished... %s" % (e)),4)
 				break
-			if self.command == "abort":
-				break;
+			if p[5]['command'] == "abort":
+				break
 			if i > 15: # max cca 30s
 				break
 			i += 1

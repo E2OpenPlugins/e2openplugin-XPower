@@ -157,7 +157,7 @@ class xpowerEdit(Screen, ConfigListScreen, HelpableScreen):
 			entry = file.readline().strip()
 			if entry == "":
 				break
-			if entry.find(ip) == 0:
+			if entry.find(ip + " ") == 0:
 				p = entry.find(':')
 				pcMAC = entry[p-2:p+15]
 				if pcMAC != "00:00:00:00:00:00":
